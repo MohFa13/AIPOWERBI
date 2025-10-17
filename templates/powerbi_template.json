@@ -1,0 +1,614 @@
+{
+  "version": "2.126.927.0",
+  "description": "Base template for AI-generated Power BI dashboards",
+  "template_type": "dashboard",
+  "created_by": "AI Dashboard Generator",
+  
+  "dataModel": {
+    "compatibility_level": 1567,
+    "culture": "en-US",
+    "data_access_options": {
+      "legacy_redirects": false,
+      "return_error_values_as_null": false,
+      "fast_combine": false
+    },
+    "default_power_bi_data_source_version": "powerBI_V3",
+    
+    "table_template": {
+      "name": "MainTable",
+      "description": "Primary data table generated from user dataset",
+      "columns": [],
+      "partitions": [
+        {
+          "name": "MainTable",
+          "mode": "import",
+          "source": {
+            "type": "m",
+            "expression": "let\n    Source = Csv.Document(Web.Contents(\"data.csv\"),[Delimiter=\",\", Columns={column_count}, Encoding=65001, QuoteStyle=QuoteStyle.None]),\n    #\"Promoted Headers\" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),\n    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{type_changes})\nin\n    #\"Changed Type\""
+          }
+        }
+      ],
+      "measures": []
+    },
+    
+    "column_template": {
+      "name": "",
+      "dataType": "string",
+      "sourceColumn": "",
+      "displayName": "",
+      "description": "",
+      "formatString": "",
+      "summarizeBy": "none",
+      "isHidden": false,
+      "isKey": false,
+      "sortByColumn": null
+    },
+    
+    "measure_template": {
+      "name": "",
+      "expression": "",
+      "formatString": "",
+      "displayName": "",
+      "description": "",
+      "isHidden": false
+    },
+    
+    "data_type_mappings": {
+      "int64": {"powerbi_type": "int64", "format": "#,0", "summarize": "sum"},
+      "float64": {"powerbi_type": "double", "format": "#,0.00", "summarize": "sum"},
+      "object": {"powerbi_type": "string", "format": "", "summarize": "none"},
+      "datetime64": {"powerbi_type": "dateTime", "format": "m/d/yyyy", "summarize": "none"},
+      "bool": {"powerbi_type": "boolean", "format": "", "summarize": "none"}
+    }
+  },
+  
+  "reportLayout": {
+    "page_template": {
+      "id": "",
+      "name": "Dashboard",
+      "displayName": "AI Generated Dashboard",
+      "width": 1280,
+      "height": 720,
+      "background": {
+        "color": {
+          "solid": {
+            "color": "#FFFFFF"
+          }
+        },
+        "transparency": 0
+      },
+      "visualContainers": []
+    },
+    
+    "visual_templates": {
+      "kpi_card": {
+        "visualType": "card",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "width": 180,
+          "height": 120
+        },
+        "config": {
+          "singleVisual": {
+            "visualType": "card",
+            "projections": {
+              "Values": []
+            },
+            "prototypeQuery": {
+              "Version": 2,
+              "From": [
+                {
+                  "Name": "MainTable",
+                  "Entity": "MainTable",
+                  "Type": 0
+                }
+              ],
+              "Select": []
+            },
+            "objects": {
+              "categoryLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "color": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#000000'"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "fontSize": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "12D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "labels": [
+                {
+                  "properties": {
+                    "labelDisplayUnits": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "0D"
+                        }
+                      }
+                    },
+                    "labelPrecision": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "2L"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      
+      "line_chart": {
+        "visualType": "lineChart",
+        "position": {
+          "x": 40,
+          "y": 160,
+          "width": 600,
+          "height": 300
+        },
+        "config": {
+          "singleVisual": {
+            "visualType": "lineChart",
+            "projections": {
+              "Category": [],
+              "Values": []
+            },
+            "objects": {
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "axisScale": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Linear'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      
+      "bar_chart": {
+        "visualType": "columnChart",
+        "position": {
+          "x": 40,
+          "y": 160,
+          "width": 600,
+          "height": 300
+        },
+        "config": {
+          "singleVisual": {
+            "visualType": "columnChart",
+            "projections": {
+              "Category": [],
+              "Values": []
+            },
+            "objects": {
+              "categoryAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "valueAxis": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataColors": [
+                {
+                  "properties": {
+                    "diverging": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "false"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      
+      "pie_chart": {
+        "visualType": "pieChart",
+        "position": {
+          "x": 680,
+          "y": 160,
+          "width": 300,
+          "height": 300
+        },
+        "config": {
+          "singleVisual": {
+            "visualType": "pieChart",
+            "projections": {
+              "Category": [],
+              "Values": []
+            },
+            "objects": {
+              "legend": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "position": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Right'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "dataLabels": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "labelStyle": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "'Category'"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      
+      "table": {
+        "visualType": "table",
+        "position": {
+          "x": 40,
+          "y": 480,
+          "width": 940,
+          "height": 200
+        },
+        "config": {
+          "singleVisual": {
+            "visualType": "table",
+            "projections": {
+              "Values": []
+            },
+            "objects": {
+              "general": [
+                {
+                  "properties": {
+                    "autoSizeColumnWidth": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "grid": [
+                {
+                  "properties": {
+                    "gridVertical": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "gridHorizontal": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      
+      "slicer": {
+        "visualType": "slicer",
+        "position": {
+          "x": 1000,
+          "y": 20,
+          "width": 180,
+          "height": 200
+        },
+        "config": {
+          "singleVisual": {
+            "visualType": "slicer",
+            "projections": {
+              "Values": []
+            },
+            "objects": {
+              "general": [
+                {
+                  "properties": {
+                    "orientation": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "1D"
+                        }
+                      }
+                    }
+                  }
+                }
+              ],
+              "header": [
+                {
+                  "properties": {
+                    "show": {
+                      "expr": {
+                        "Literal": {
+                          "Value": "true"
+                        }
+                      }
+                    },
+                    "fontColor": {
+                      "solid": {
+                        "color": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'#000000'"
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    
+    "layout_presets": {
+      "executive_dashboard": {
+        "description": "Executive summary with KPIs and key charts",
+        "sections": [
+          {"type": "kpi_row", "height": 140, "components": 4},
+          {"type": "main_charts", "height": 320, "components": 2},
+          {"type": "secondary_charts", "height": 280, "components": 2}
+        ]
+      },
+      "operational_dashboard": {
+        "description": "Operational dashboard with detailed data",
+        "sections": [
+          {"type": "kpi_row", "height": 120, "components": 3},
+          {"type": "main_charts", "height": 300, "components": 2},
+          {"type": "data_table", "height": 250, "components": 1}
+        ]
+      },
+      "analytical_dashboard": {
+        "description": "Analysis-focused with multiple chart types",
+        "sections": [
+          {"type": "main_charts", "height": 350, "components": 2},
+          {"type": "correlation_charts", "height": 300, "components": 2},
+          {"type": "distribution_charts", "height": 250, "components": 2}
+        ]
+      }
+    }
+  },
+  
+  "themes": {
+    "blue": {
+      "name": "Professional Blue",
+      "dataColors": ["#1f77b4", "#aec7e8", "#ff7f0e", "#ffbb78", "#2ca02c", "#98df8a", "#d62728", "#ff9896"],
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "tableAccent": "#1f77b4"
+    },
+    "green": {
+      "name": "Nature Green",
+      "dataColors": ["#2ca02c", "#98df8a", "#ff7f0e", "#ffbb78", "#1f77b4", "#aec7e8", "#d62728", "#ff9896"],
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "tableAccent": "#2ca02c"
+    },
+    "red": {
+      "name": "Dynamic Red",
+      "dataColors": ["#d62728", "#ff9896", "#1f77b4", "#aec7e8", "#2ca02c", "#98df8a", "#ff7f0e", "#ffbb78"],
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "tableAccent": "#d62728"
+    },
+    "purple": {
+      "name": "Royal Purple",
+      "dataColors": ["#9467bd", "#c5b0d5", "#ff7f0e", "#ffbb78", "#1f77b4", "#aec7e8", "#2ca02c", "#98df8a"],
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "tableAccent": "#9467bd"
+    },
+    "orange": {
+      "name": "Energetic Orange",
+      "dataColors": ["#ff7f0e", "#ffbb78", "#1f77b4", "#aec7e8", "#2ca02c", "#98df8a", "#d62728", "#ff9896"],
+      "background": "#ffffff",
+      "foreground": "#000000",
+      "tableAccent": "#ff7f0e"
+    }
+  },
+  
+  "powerQuery": {
+    "common_transformations": {
+      "promote_headers": "Table.PromoteHeaders(Source, [PromoteAllScalars=true])",
+      "change_types": "Table.TransformColumnTypes(#\"Promoted Headers\",{type_changes})",
+      "remove_empty_rows": "Table.SelectRows(#\"Changed Type\", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {\"\", null})))",
+      "trim_text": "Table.TransformColumns(#\"Removed Empty Rows\", List.Transform(Text.Split(\"text_columns\", \",\"), each {_, Text.Trim}))",
+      "add_index": "Table.AddIndexColumn(Source, \"Index\", 0, 1)"
+    },
+    
+    "data_source_template": {
+      "csv": {
+        "connection": "Csv.Document(Web.Contents(\"{url}\"),[Delimiter=\"{delimiter}\", Columns={columns}, Encoding={encoding}, QuoteStyle=QuoteStyle.{quote_style}])",
+        "parameters": {
+          "delimiter": ",",
+          "encoding": 65001,
+          "quote_style": "None"
+        }
+      },
+      "excel": {
+        "connection": "Excel.Workbook(Web.Contents(\"{url}\"), null, true)",
+        "parameters": {
+          "sheet_name": "Sheet1",
+          "has_headers": true
+        }
+      }
+    }
+  },
+  
+  "dax_formulas": {
+    "common_measures": {
+      "total_sum": "SUM({table}[{column}])",
+      "average": "AVERAGE({table}[{column}])",
+      "count_rows": "COUNTROWS({table})",
+      "count_distinct": "DISTINCTCOUNT({table}[{column}])",
+      "max_value": "MAX({table}[{column}])",
+      "min_value": "MIN({table}[{column}])",
+      "percent_of_total": "DIVIDE(SUM({table}[{column}]), CALCULATE(SUM({table}[{column}]), ALL({table})))",
+      "year_over_year": "VAR CurrentYear = SUM({table}[{column}]) VAR PreviousYear = CALCULATE(SUM({table}[{column}]), SAMEPERIODLASTYEAR({table}[{date_column}])) RETURN DIVIDE(CurrentYear - PreviousYear, PreviousYear)",
+      "running_total": "CALCULATE(SUM({table}[{column}]), FILTER(ALL({table}[{date_column}]), {table}[{date_column}] <= MAX({table}[{date_column}])))"
+    },
+    
+    "time_intelligence": {
+      "mtd": "TOTALMTD(SUM({table}[{column}]), {table}[{date_column}])",
+      "ytd": "TOTALYTD(SUM({table}[{column}]), {table}[{date_column}])",
+      "qtd": "TOTALQTD(SUM({table}[{column}]), {table}[{date_column}])",
+      "previous_month": "CALCULATE(SUM({table}[{column}]), PREVIOUSMONTH({table}[{date_column}]))",
+      "previous_year": "CALCULATE(SUM({table}[{column}]), PREVIOUSYEAR({table}[{date_column}]))"
+    }
+  },
+  
+  "validation_rules": {
+    "required_files": ["Report/Layout", "Metadata", "Version"],
+    "optional_files": ["DiagramState", "Settings", "DataModel"],
+    "max_file_size_mb": 1024,
+    "supported_visuals": [
+      "card", "lineChart", "columnChart", "barChart", "pieChart", "donutChart",
+      "table", "matrix", "slicer", "scatterChart", "bubbleChart", "map",
+      "gauge", "kpi", "treemap", "waterfall", "histogram", "boxPlot"
+    ],
+    "layout_constraints": {
+      "min_width": 320,
+      "max_width": 1920,
+      "min_height": 240,
+      "max_height": 1080,
+      "grid_snap": 8
+    }
+  },
+  
+  "generation_settings": {
+    "default_page_size": {"width": 1280, "height": 720},
+    "max_visuals_per_page": 15,
+    "auto_layout": true,
+    "responsive_design": true,
+    "accessibility_features": true,
+    "performance_optimization": true
+  }
+}
